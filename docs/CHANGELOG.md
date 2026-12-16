@@ -1,5 +1,9 @@
 # Sorrelgate — Append-only timestamped change log
 
+### 2026-12-15T22:29:49Z
+
+Accepted Offer setup asks which side the coordinator represents. Added a buyer starter checklist and a persistence regression test. XCTest and native build are pending because the local developer toolchain is unavailable.
+
 ## 2026-11-23T19:17:26.760Z — End-to-end transaction/packaged launch evidence VERIFIED; physical Ventura still pending
 - PR #27 squash `d0cb5d6479194e10727626f57096053c319c8aa2` merged after exact-head [CI #45245844145](https://github.com/Kajin-0/sorrelgate/actions/runs/45245844145) SUCCESS. 64/64 XCTest, including genuine PDFKit + SQLite synthetic accepted-offer entire journey, and seven sanitizer controls.
 - MacOS26.7.2 LaunchServices launched compiled app and packaged app; macOS15.8.2 launched same exact unsigned poststrip ZIP, each process alive ≥5 seconds. Universal 13.0 deployment for Intel and Apple Silicon; independent check of distributed ZIP SHA-256 `b5c8fc76df9e79b24e7b163a15436c0948ea8a858a66d664eae07289a52db75e`.

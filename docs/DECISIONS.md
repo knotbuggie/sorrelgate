@@ -1,5 +1,9 @@
 # Sorrelgate — Decision register
 
+## Accepted Offer representation side (2026-12-15)
+
+Use a distinct buyer workflow so existing seller transactions and office templates retain their stored workflow key. Buyer templates in older offices start from the built-in buyer tasks and can be customized independently.
+
 **Policy:** Never silently reverse decisions. Append dated records with rationale, competing alternatives and outcome.
 
 **ADR-029 verification update (2026-11-23T19:17:26.760Z):** [PR #27](https://github.com/Kajin-0/sorrelgate/pull/27) merged: both packaged and raw native apps launched on macOS26 CI; exact packaged ZIP also launched on macOS15; all 64 tests and sanitizer passed. **Gate unchanged:** actual macOS13 Ventura startup and full GUI pilot have not been performed and are mandatory before readiness. Do not equate deployment metadata or newer-host app launch with proven Ventura runtime. Signed/notarized distribution remains separate scope.
