@@ -3,11 +3,13 @@ import Foundation
 public enum WorkflowKind: String, CaseIterable, Codable, Sendable {
     case listingPreparation
     case acceptedOffer
+    case acceptedOfferBuyerSide
 
     public var displayName: String {
         switch self {
         case .listingPreparation: "Prepare a House for Sale"
-        case .acceptedOffer: "Accepted Offer"
+        case .acceptedOffer: "Accepted Offer — Seller Side"
+        case .acceptedOfferBuyerSide: "Accepted Offer — Buyer Side"
         }
     }
 }

@@ -35,6 +35,7 @@ public enum StarterChecklist {
         switch kind {
         case .listingPreparation: key = "seller_listing_preparation"
         case .acceptedOffer: key = "seller_accepted_offer"
+        case .acceptedOfferBuyerSide: key = "buyer_accepted_offer"
         }
         guard let workflow = catalog.workflows.first(where: { $0.key == key }),
               !workflow.tasks.isEmpty else { throw CatalogError.malformed }

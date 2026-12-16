@@ -220,7 +220,16 @@ final class OfficeTemplateStore {
                 guard sqlite3_column_type(query, 0) != SQLITE_NULL else { return nil }
                 return Int(sqlite3_column_int(query, 0))
             }
-        guard let version else { throw OfficeTemplateError.missingOffice }
+        guard let version else {
+            // Offices created before the buyer workflow start with its default template.
+            guard workflow == .acceptedOfferBuyerSide,
+                  try offices().contains(where: { $0.id == officeID })
+            else { throw OfficeTemplateError.missingOffice }
+            return OfficeChecklistTemplate(
+                officeID: officeID, workflow: workflow, version: 1,
+                tasks: try StarterChecklist.titles(for: workflow).map { OfficeTaskSpec(title: $0) }
+            )
+        }
         let tasks = try statement("""
             SELECT title, requirement, notes FROM office_template_rows
             WHERE office_id=? AND workflow=? AND version=?
