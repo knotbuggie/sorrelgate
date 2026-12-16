@@ -12,7 +12,7 @@ permissions:
 jobs:
   macos:
     name: Swift tests and native app build
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -61,13 +61,13 @@ jobs:
             vtool -show-build -arch "$arch" "$app/Contents/MacOS/Sorrelgate" | grep -Fq 'minos 13.0'
           done
           echo "VENTURA_13_UNIVERSAL_METADATA_PASS"
-      - name: Launch real app process on macOS 26 CI host (NOT Ventura)
+      - name: Launch real app process on macOS 26 Intel CI host (NOT Ventura)
         run: bash scripts/smoke_launch_macos.sh .build/DerivedData/Build/Products/Release/Sorrelgate.app
       - name: Assemble and audit source-free tester bundle
         run: |
           bash scripts/package_beta_handoff.sh \
             .build/DerivedData/Build/Products/Release/Sorrelgate.app
-      - name: Launch the exact packaged Sorrelgate.app on macOS 26 (NOT Ventura)
+      - name: Launch the exact packaged Sorrelgate.app on macOS 26 Intel (NOT Ventura)
         run: |
           mkdir -p .build/packaged-smoke
           ditto -x -k dist/Sorrelgate-0.1.2-Ventura-Standalone-Mac-Test.zip .build/packaged-smoke
