@@ -81,8 +81,8 @@ jobs:
           retention-days: 14
 
   packaged-macos15-smoke:
-    name: Launch exact packaged app on macOS 15 (NOT Ventura)
-    runs-on: macos-15
+    name: Launch exact packaged app on macOS 15 Intel (NOT Ventura)
+    runs-on: macos-15-intel
     needs: macos
     timeout-minutes: 15
     steps:
