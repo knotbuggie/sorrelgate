@@ -121,6 +121,57 @@
           "requires_human_review": true
         }
       ]
+    },
+    {
+      "key": "buyer_accepted_offer",
+      "name": "Accepted Offer — Buyer Side",
+      "tasks": [
+        {
+          "key": "B1",
+          "name": "Receive accepted purchase agreement",
+          "requires_human_review": true
+        },
+        {
+          "key": "B2",
+          "name": "Review agreement signatures",
+          "requires_human_review": true
+        },
+        {
+          "key": "B3",
+          "name": "Send accepted-offer paperwork to office",
+          "requires_human_review": true
+        },
+        {
+          "key": "B4",
+          "name": "Confirm critical transaction details and dates",
+          "requires_human_review": true
+        },
+        {
+          "key": "B5",
+          "name": "Create and review transaction timeline",
+          "requires_human_review": true
+        },
+        {
+          "key": "B6",
+          "name": "Track disclosures received from listing side",
+          "requires_human_review": true
+        },
+        {
+          "key": "B7",
+          "name": "Collect and check buyer-signed disclosures",
+          "requires_human_review": true
+        },
+        {
+          "key": "B8",
+          "name": "Track outstanding documents and follow-ups",
+          "requires_human_review": true
+        },
+        {
+          "key": "B9",
+          "name": "Review outstanding tasks and archive internally",
+          "requires_human_review": true
+        }
+      ]
     }
   ],
   "project": "Sorrelgate",
