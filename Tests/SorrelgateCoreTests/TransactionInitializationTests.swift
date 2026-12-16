@@ -212,6 +212,30 @@ final class TransactionInitializationTests: XCTestCase {
         XCTAssertEqual(createdSource?.officeName, "Built-in starter")
     }
 
+    func testBuyerSideCreationPersistsBuyerWorkflowAndSeedsBuyerTasks() async throws {
+        let dir = try root()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let workspace = try documents(dir)
+        let coordinator = TransactionInitializationCoordinator(
+            service: try service(dir), workspace: workspace
+        )
+        let created = try await coordinator.create(
+            propertyAddress: "123 Example Lane", workflow: .acceptedOfferBuyerSide,
+            officeID: nil
+        )
+        XCTAssertTrue(created.checklistReady)
+
+        let reopenedService = try service(dir)
+        guard case .transactions(let records) = try reopenedService.execute(.listTransactions)
+        else { return XCTFail("Expected transaction list") }
+        XCTAssertEqual(records.first?.workflow, .acceptedOfferBuyerSide)
+
+        let reopenedWorkspace = try documents(dir)
+        let tasks = try await reopenedWorkspace.checklist(for: created.record.id)
+        XCTAssertTrue(tasks.map(\.title).contains("Track disclosures received from listing side"))
+        XCTAssertFalse(tasks.map(\.title).contains("Draft introduction to buyer side and escrow"))
+    }
+
     func testLegacyTransactionsWithoutIntentsAreNotReinterpreted() async throws {
         let dir = try root()
         defer { try? FileManager.default.removeItem(at: dir) }
