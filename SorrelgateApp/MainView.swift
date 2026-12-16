@@ -175,7 +175,11 @@ struct MainView: View {
 private struct NewTransactionSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var address = ""
-    @State private var workflow: WorkflowKind = .acceptedOffer
+    @State private var isAcceptedOffer = true
+    @State private var acceptedOfferWorkflow: WorkflowKind?
+    private var workflow: WorkflowKind? {
+        isAcceptedOffer ? acceptedOfferWorkflow : .listingPreparation
+    }
     @State private var officeID: UUID?
     @State private var isCreating = false
     let offices: [OfficeProfile]
@@ -187,9 +191,15 @@ private struct NewTransactionSheet: View {
             TextField("Property address", text: $address)
                 .textFieldStyle(.roundedBorder)
                 .accessibilityLabel("Property address")
-            Picker("Work type", selection: $workflow) {
-                ForEach(WorkflowKind.allCases, id: \.self) { kind in
-                    Text(kind.displayName).tag(kind)
+            Picker("Work type", selection: $isAcceptedOffer) {
+                Text("Accepted Offer").tag(true)
+                Text(WorkflowKind.listingPreparation.displayName).tag(false)
+            }
+            if isAcceptedOffer {
+                Picker("Which side are you coordinating?", selection: $acceptedOfferWorkflow) {
+                    Text("Choose a side").tag(nil as WorkflowKind?)
+                    Text("Buyer side").tag(Optional(WorkflowKind.acceptedOfferBuyerSide))
+                    Text("Seller side").tag(Optional(WorkflowKind.acceptedOffer))
                 }
             }
             Picker("Office checklist", selection: $officeID) {
@@ -212,7 +222,7 @@ private struct NewTransactionSheet: View {
                         .accessibilityLabel("Saving transaction")
                 }
                 Button("Create Transaction") {
-                    guard !isCreating else { return }
+                    guard !isCreating, let workflow else { return }
                     isCreating = true
                     Task {
                         defer { isCreating = false }
@@ -223,13 +233,13 @@ private struct NewTransactionSheet: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(
-                    isCreating ||
+                    isCreating || workflow == nil ||
                     address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                 )
                 .keyboardShortcut(.defaultAction)
             }
         }
         .padding(28)
-        .frame(width: 475, height: 295)
+        .frame(width: 475, height: isAcceptedOffer ? 340 : 295)
     }
 }
